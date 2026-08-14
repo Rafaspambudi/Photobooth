@@ -6,8 +6,9 @@ resolusi tinggi. **Tidak ada upload — semua foto tetap di perangkatmu.**
 
 ## Fitur
 
-- **126 template frame** prosedural (digambar ulang dalam resolusi tinggi saat
-  export, tidak pernah pecah) dalam 14 tema: Klasik, Aesthetic, Luxury, Retro,
+- **100 template frame** prosedural (digambar ulang dalam resolusi tinggi saat
+  export, tidak pernah pecah) — 50 desain orisinal + 50 frame baru (lucu,
+  menarik, estetik) dalam 14 tema: Klasik, Aesthetic, Luxury, Retro,
   Neon, Kawaii, Minimalis, Wedding, Party, Nature, Vintage, Gothic, Cosmic —
   plus desain ikonik: Studio Klasik, Polaroid, Vintage 35mm, Golden Luxe, Art
   Deco, Wedding Elegance, Botanical, Cherry Blossom, Dreamy Clouds, Midnight

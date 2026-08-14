@@ -1,5 +1,5 @@
-/* Smoke test: template catalog — pin exactly 50 frames on landing,
- * all 50 thumbnails lazy-load on /templates, and every template
+/* Smoke test: template catalog — pin exactly 100 frames on landing,
+ * all 100 thumbnails lazy-load on /templates, and every template
  * composes a non-empty 640px preview without throwing. */
 const puppeteer = require('puppeteer-core');
 
@@ -44,11 +44,11 @@ async function main() {
     const body = document.body.innerText;
     const frameBtn = [...document.querySelectorAll('a,button')].find((b) => b.textContent.includes('Lihat Template'));
     return {
-      has50: body.includes('50 frame siap pakai'),
+      has50: body.includes('100 frame siap pakai'),
       hasTemplateBtn: !!frameBtn,
     };
   });
-  report('landing pins 50 frame', landing.has50);
+  report('landing pins 100 frame', landing.has50);
   report('landing "Lihat Template" CTA', landing.hasTemplateBtn);
 
   await page.goto(`${BASE}/#/templates`, { waitUntil: 'networkidle2', timeout: 30000 });
@@ -56,7 +56,7 @@ async function main() {
 
   for (let i = 0; i < 8; i++) {
     const n = await page.$$eval('img[alt^="Pratinjau frame"]', (imgs) => imgs.length);
-    if (n >= 50) break;
+    if (n >= 100) break;
     await clickByText(page, 'Muat lebih banyak');
     for (let k = 0; k < 5; k++) {
       await page.evaluate(() => window.scrollBy(0, 900));
@@ -73,7 +73,7 @@ async function main() {
       loaded: imgs.filter((i) => i.complete && i.naturalWidth > 0).length,
     };
   });
-  report('50 thumbnails rendered (lazy load)', dom.total === 50 && dom.loaded === 50, `${dom.loaded}/${dom.total}`);
+  report('100 thumbnails rendered (lazy load)', dom.total === 100 && dom.loaded === 100, `${dom.loaded}/${dom.total}`);
 
   const all = await page.evaluate(async () => {
     const { TEMPLATES, getTemplate } = await import('/src/utils/templates.js');
@@ -99,11 +99,11 @@ async function main() {
     }
     return { total: TEMPLATES.length, names: names.size, ids: ids.size, results };
   });
-  report('TEMPLATES count is 50', all.total === 50, `${all.total}`);
+  report('TEMPLATES count is 100', all.total === 100, `${all.total}`);
   report('template names unique', all.names === all.total, `${all.names}/${all.total}`);
   report('template ids unique', all.ids === all.total, `${all.ids}/${all.total}`);
   const bad = all.results.filter((r) => r.err || r.painted === 0);
-  report('all 50 compose non-empty at 640', bad.length === 0, bad.map((b) => `${b.name}${b.err ? ':' + b.err : ':blank'}`).join(' | ').slice(0, 200));
+  report('all 100 compose non-empty at 640', bad.length === 0, bad.map((b) => `${b.name}${b.err ? ':' + b.err : ':blank'}`).join(' | ').slice(0, 200));
 
   report('no console errors on template pages', errors.length === 0, errors.join(' | ').slice(0, 160));
 

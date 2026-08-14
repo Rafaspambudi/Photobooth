@@ -61,7 +61,7 @@ async function main() {
   for (const r of result.rows) {
     report(`${r.name}`, r.ok, r.ok ? `slotBuckets=${r.buckets}` : r.detail);
   }
-  report('all 50 templates × layouts in bounds', result.bad === 0, `${result.total - result.bad}/${result.total}`);
+  report('all 100 templates × layouts in bounds', result.bad === 0, `${result.total - result.bad}/${result.total}`);
 
   await browser.close();
   console.log(`\n${failures === 0 ? 'ALL SLOT REGION CHECKS PASSED' : failures + ' FAILED'}`);
